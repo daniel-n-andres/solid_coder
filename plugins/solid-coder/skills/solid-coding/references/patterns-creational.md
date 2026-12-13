@@ -27,7 +27,7 @@ class AwsFactory implements StorageFactory { blobs() { return new S3(); } queue(
 - **Use when**: many optional parameters, telescoping constructors, or validation that spans several fields.
 - **Avoid when**: the language has named/default arguments or record literals that already express it clearly.
 ```ts
-const req = new RequestBuilder("GET", path).header("Accept", "json").timeout(5_000).build();
+const req = new RequestBuilder("GET", path).header("Accept", "json").timeout(5_000).create();
 ```
 
 ## Prototype

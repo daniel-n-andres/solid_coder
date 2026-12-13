@@ -28,7 +28,7 @@ class SalesReport extends Report { render() { return this.out.table(this.rows())
 - **Avoid when**: the structure is flat or leaves and groups need very different operations.
 ```ts
 interface Item { price(): Money }
-class Bundle implements Item { constructor(private items: Item[]) {} price() { return sum(this.items.map(i => i.price())); } }
+class Bundle implements Item { constructor(private items: Item[]) {} price() { return sumOf(this.items, i => i.price()); } }
 ```
 
 ## Decorator
