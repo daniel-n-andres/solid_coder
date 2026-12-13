@@ -1,6 +1,6 @@
 {
   "name": "solid-coder",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Makes Claude write and review code against SOLID, DRY, KISS, YAGNI, Law of Demeter, Clean Code and the classic design patterns, with a review-and-fix command.",
   "author": {
     "name": "daniel-n-andres",

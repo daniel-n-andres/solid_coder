@@ -8,8 +8,8 @@ Each entry: intent · use when · avoid when · sketch. Sketches use TypeScript 
 - **Avoid when**: there is one product and no foreseeable variation — call the constructor.
 ```ts
 interface Notifier { send(msg: string): void }
-function createNotifier(channel: "email" | "sms"): Notifier {
-  return channel === "email" ? new EmailNotifier() : new SmsNotifier();
+function createNotifier(channel: "push" | "sms"): Notifier {
+  return channel === "push" ? new PushNotifier() : new SmsNotifier();
 }
 ```
 
@@ -59,5 +59,5 @@ const conn = await pool.acquire(); try { await conn.query(q); } finally { pool.r
 - **Use when**: creation is expensive and the value is often unused.
 - **Avoid when**: the cost is trivial, or first-use latency/thread-safety matters more than startup cost. Use the language's built-in lazy constructs where available.
 ```ts
-class Report { private _data?: Data; get data() { return (this._data ??= loadData()); } }
+class SalesSummary { private cachedRows?: Row[]; get rows() { return (this.cachedRows ??= loadRows()); } }
 ```
