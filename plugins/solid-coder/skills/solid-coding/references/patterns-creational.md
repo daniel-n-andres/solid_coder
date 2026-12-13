@@ -15,11 +15,11 @@ function createNotifier(channel: "email" | "sms"): Notifier {
 
 ## Abstract Factory
 - **Intent**: create families of related objects through one interface, without naming their concrete classes.
-- **Use when**: products must be used together consistently (UI widgets per theme, clients per cloud vendor).
+- **Use when**: products must be used together consistently (UI widgets per theme, document parts per output format).
 - **Avoid when**: only one family exists; a single Factory Method suffices.
 ```ts
-interface StorageFactory { blobs(): BlobStore; queue(): Queue }
-class AwsFactory implements StorageFactory { blobs() { return new S3(); } queue() { return new Sqs(); } }
+interface WidgetFactory { button(): Button; dialog(): Dialog }
+class DarkThemeFactory implements WidgetFactory { button() { return new DarkButton(); } dialog() { return new DarkDialog(); } }
 ```
 
 ## Builder
@@ -27,7 +27,7 @@ class AwsFactory implements StorageFactory { blobs() { return new S3(); } queue(
 - **Use when**: many optional parameters, telescoping constructors, or validation that spans several fields.
 - **Avoid when**: the language has named/default arguments or record literals that already express it clearly.
 ```ts
-const req = new RequestBuilder("GET", path).header("Accept", "json").timeout(5_000).create();
+const report = new ReportBuilder("Sales").title("Q4 summary").pageSize(50).landscape().create();
 ```
 
 ## Prototype
