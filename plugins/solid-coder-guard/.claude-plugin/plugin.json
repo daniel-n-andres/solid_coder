@@ -1,6 +1,6 @@
 {
   "name": "solid-coder-guard",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Companion to solid-coder: after every Write/Edit, a separate model call checks the new code against SOLID, DRY, KISS, YAGNI, Law of Demeter and Clean Code, and feeds clear violations back to Claude.",
   "author": {
     "name": "daniel-n-andres",

@@ -25,9 +25,49 @@ function pay(user, amount) {
 
 // After
 function pay(user: User, amount: Money) {
-  if (!user.active) return;
-  if (amount.isZeroOrLess()) throw new InvalidAmount(amount);
+  if (!user.active) {
+    return;
+  }
+
+  if (amount.isZeroOrLess()) {
+    throw new InvalidAmount(amount);
+  }
+
   /* ... */
+}
+```
+
+## House style: layout and intermediate values
+Apply these five rules to all code written or changed:
+
+1. **Blank line after an `if` block.** When more statements follow an `if` (or `if`/`else`) in the same block, separate them with one empty line.
+2. **Blank line before `return`.** Put one empty line before a `return`, unless the `return` is the only statement of its block (for example inside a guard clause).
+3. **Return a named value, never a formula.** `return` takes a variable or a named constant (see rule 5). Anything computed (an operator, a call, a ternary, a constructor) is first assigned to a local variable whose name says what the value is, and that variable is returned.
+4. **One named step per meaning.** Break compound expressions into local variables when their parts have separate meanings, one statement per variable. Name each variable after what the value is, not how it is computed. Split along the domain's own concepts, the values a domain expert would name (net price, VAT amount, gross price), rather than along algebraic shortcuts: a step such as `1 + rate` has no business meaning and needs an unexplained `1`, so rewrite the formula so that every step is a named concept.
+5. **No magic numbers: name every constant.** Every literal number, and every string that encodes a rule (status values, units, keys), becomes a named constant whose name says what it means. Where the value itself needs a reason, add it next to the definition (for example `CURRENCY_DECIMALS = 2` with the note that amounts are charged in whole cents). Only `0` and `1` used purely for counting, indexing or incrementing may stay inline.
+
+```ts
+// Before
+function priceWithVat(order: Order): number {
+  if (!order) return 0;
+  return sumOf(order.items) * (1 + (vatRates[order.region] ?? 0));
+}
+
+// After
+const EMPTY_ORDER_PRICE = 0;
+const NO_VAT = 0;
+
+function priceWithVat(order: Order): number {
+  if (!order) {
+    return EMPTY_ORDER_PRICE;
+  }
+
+  const netPrice = sumOf(order.items);
+  const vatRate = vatRates[order.region] ?? NO_VAT;
+  const vatAmount = netPrice * vatRate;
+  const grossPrice = netPrice + vatAmount;
+
+  return grossPrice;
 }
 ```
 

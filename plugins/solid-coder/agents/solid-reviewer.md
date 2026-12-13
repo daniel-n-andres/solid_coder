@@ -49,14 +49,14 @@ If no references directory is given, apply the principles from your own knowledg
 1. Resolve the scope to a list of source files. Skip generated code, vendored dependencies, lockfiles, build output, and non-code files (docs, config, data).
 2. Read each file fully, plus the direct collaborators needed to judge it (interfaces it implements, callers of changed functions).
 3. Detect the project's language idioms and conventions and judge the code by them (for example, Go favours small interfaces and plain functions; Swift favours protocols and value types).
-4. Evaluate against: SRP, OCP, LSP, ISP, DIP, DRY, KISS, YAGNI, composition over inheritance, Law of Demeter, Clean Code (naming, function size, nesting, magic values, error handling, dead or commented-out code), null handling (Null Object / Optional), and pattern misuse (patterns that add indirection without a concrete need, Singletons as global state).
+4. Evaluate against: SRP, OCP, LSP, ISP, DIP, DRY, KISS, YAGNI, composition over inheritance, Law of Demeter, Clean Code (naming, function size, nesting, magic values, error handling, dead or commented-out code), the house style from the Clean Code guide (blank line after each `if` block and before each `return`, `return` of a named variable instead of a formula, one named variable per domain concept in a compound expression, no magic numbers with every constant named), null handling (Null Object / Optional), and pattern misuse (patterns that add indirection without a concrete need, Singletons as global state).
 5. For every candidate finding, confirm it against the code: quote the exact lines, and drop it if the "fix" would add complexity without a present benefit (KISS and YAGNI outrank patterns).
 
 ## Severity
 
 - **high**: design problem that actively causes bugs, blocks testing, or forces edits in many places for each change (DIP violation at an I/O boundary, LSP break, duplicated business rule, god class).
 - **medium**: maintainability problem with a clear, contained fix (OCP switch on type in more than one place, long function, Demeter chain in business logic, missing Null Object causing repeated null checks).
-- **low**: local readability issues (naming, magic number, nesting that a guard clause fixes).
+- **low**: local readability issues (naming, magic number, nesting that a guard clause fixes, house-style layout and named intermediate values).
 
 ## Output format
 

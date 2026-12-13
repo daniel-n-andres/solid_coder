@@ -30,6 +30,7 @@ Apply these principles to every piece of code written or changed. They are langu
 | Law of Demeter | Are there call chains reaching through objects (`a.b().c().d()`)? | `references/composition-and-demeter.md` |
 | Clean Code | Names, function size, nesting depth, magic values, error handling, comments | `references/clean-code.md` |
 | Null handling | Are there repeated `null`/`nil`/`None` checks for "no-op" behaviour? | `references/patterns-behavioral.md` (Null Object) |
+| House style | Blank line after each `if` block and before each `return`; every `return` gives a named variable, never a formula; compound expressions split into one named variable per domain concept; no magic numbers, every constant named? | `references/clean-code.md` (House style) |
 
 ## Smell → remedy guide
 
