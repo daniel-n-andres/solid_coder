@@ -9,7 +9,7 @@ Each entry: intent · use when · avoid when · sketch. Sketches use TypeScript 
 ```ts
 class StripeGateway implements PaymentGateway {
   constructor(private stripe: Stripe) {}
-  charge(amount: Money, card: CardToken) { return this.stripe.charges.create({ amount: amount.cents, source: card.id }); }
+  charge(amount: Money, card: CardToken) { return this.stripe.charges.create({ amount: amount.cents, source: card.tokenId }); }
 }
 ```
 
@@ -44,7 +44,7 @@ class CachedRepo implements Repo { constructor(private inner: Repo, private cach
 - **Use when**: callers need a common use case of a subsystem with many parts.
 - **Avoid when**: it turns into a god object; keep it thin and task-focused.
 ```ts
-class CheckoutFacade { placeOrder(cart: Cart) { this.stock.reserve(cart); this.payments.charge(cart.total); this.shipping.schedule(cart); } }
+class CheckoutFacade { placeOrder(cart: Cart) { this.stock.reserve(cart); this.payments.charge(cart.subtotal); this.shipping.schedule(cart); } }
 ```
 
 ## Flyweight
@@ -56,8 +56,8 @@ const glyph = glyphCache.get(char); glyph.draw(ctx, x, y); // position is extrin
 ```
 
 ## Proxy
-- **Intent**: stand in for another object to control access to it (lazy loading, remote access, access control, rate limiting).
-- **Use when**: the real object is expensive, remote or needs guarding, and callers should not change.
+- **Intent**: stand in for another object to control access to it (lazy loading, out-of-process access, access control, rate limiting).
+- **Use when**: the real object is expensive, out of process or needs guarding, and callers should not change.
 - **Avoid when**: a Decorator (adding behaviour) or a plain function call expresses the intent better.
 ```ts
 class LazyImage implements Image { private real?: RealImage; constructor(private path: string) {} draw() { (this.real ??= new RealImage(this.path)).draw(); } }

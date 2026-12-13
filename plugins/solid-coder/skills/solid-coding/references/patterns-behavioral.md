@@ -41,7 +41,7 @@ class FormMediator { notify(sender: Field, event: string) { if (sender === count
 - **Use when**: undo, snapshots, checkpoints.
 - **Avoid when**: state is huge and changes often — consider Command-based undo or Event Sourcing.
 ```ts
-const snap = editor.save(); /* ... */ editor.restore(snap);
+const snap = editor.snapshot(); /* ... */ editor.restore(snap);
 ```
 
 ## Observer
@@ -67,7 +67,7 @@ class Paid implements OrderState { pay() { throw new AlreadyPaid(); } ship(o: Or
 - **Avoid when**: there is one algorithm. In languages with first-class functions, a function parameter is often the simplest Strategy.
 ```ts
 type Discount = (total: Money) => Money;
-const checkout = (cart: Cart, discount: Discount) => discount(cart.total);
+const checkout = (cart: Cart, discount: Discount) => discount(cart.subtotal);
 ```
 
 ## Template Method
@@ -75,7 +75,7 @@ const checkout = (cart: Cart, discount: Discount) => discount(cart.total);
 - **Use when**: several algorithms share structure and differ in a few steps, and inheritance is already appropriate.
 - **Avoid when**: composition works — prefer passing the varying steps as Strategies (composition over inheritance).
 ```ts
-abstract class Importer { run() { const rows = this.parse(this.read()); this.save(rows); } protected abstract parse(raw: string): Row[] }
+abstract class Importer { run() { const rows = this.parse(this.readSource()); this.persist(rows); } protected abstract parse(raw: string): Row[] }
 ```
 
 ## Visitor

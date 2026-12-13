@@ -106,7 +106,7 @@ High-level policy should not depend on low-level details; both depend on abstrac
 ```ts
 // Before
 class SignupService {
-  register(u: User) { new PostgresUsers().insert(u); new SmtpMailer().send(u.email, "Welcome"); }
+  register(u: User) { new PostgresUsers().insert(u); new SmtpMailer().send(u.mailbox, "Welcome"); }
 }
 
 // After
@@ -114,7 +114,7 @@ interface Users { insert(u: User): void }
 interface Mailer { send(to: Email, msg: string): void }
 class SignupService {
   constructor(private users: Users, private mailer: Mailer) {}
-  register(u: User) { this.users.insert(u); this.mailer.send(u.email, "Welcome"); }
+  register(u: User) { this.users.insert(u); this.mailer.send(u.mailbox, "Welcome"); }
 }
 // composition root: new SignupService(new PostgresUsers(db), new SmtpMailer(cfg))
 ```

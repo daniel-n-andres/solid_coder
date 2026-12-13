@@ -7,7 +7,7 @@ Build behaviour by combining small objects (has-a) rather than by extending base
 **Inheritance smells**
 - Subclassing only to reuse a few helper methods.
 - Hierarchies deeper than two levels, or "fragile base class" changes breaking subclasses.
-- Subclass explosion from combining independent features (`LoggedCachedHttpClient`, `CachedHttpClient`, `LoggedHttpClient`, ...).
+- Subclass explosion from combining independent features (`LoggedCachedApiClient`, `CachedApiClient`, `LoggedApiClient`, ...).
 - `protected` state shared across the hierarchy and mutated from many levels.
 
 **Remedy**: inject collaborators, use Strategy/Decorator/Bridge, delegate, or use mixins/traits/protocol extensions where the language encourages it.
@@ -31,7 +31,7 @@ Inheritance is fine for: framework extension points that require it, sealed/alge
 A method should only talk to its immediate collaborators: itself, its parameters, objects it creates, and its own fields. Do not reach through one object to manipulate another.
 
 **Violation signals**
-- Train-wreck chains: `order.getCustomer().getAddress().getCity().toUpperCase()` used to make a decision.
+- Train-wreck chains: `order.getCustomer().getLocation().getCity().toUpperCase()` used to make a decision.
 - Callers that pull data out of an object to compute something the object could compute itself ("ask, don't tell").
 - Tests that need deep mock chains.
 
@@ -39,10 +39,10 @@ A method should only talk to its immediate collaborators: itself, its parameters
 
 ```ts
 // Before
-if (order.getCustomer().getAddress().getCountry() === "DE") applyVat(order);
+if (order.getCustomer().getLocation().getCountry() === "DE") applyVat(order);
 
 // After
 if (order.shipsTo("DE")) applyVat(order);
 ```
 
-**Not violations**: fluent builders and query DSLs returning the same object type, chaining over plain data structures/DTOs, and standard-library pipelines (`list.map(...).filter(...)`).
+**Not violations**: fluent builders and query DSLs returning the same object type, chaining over plain data structures/DTOs, and standard-library map/filter pipelines.

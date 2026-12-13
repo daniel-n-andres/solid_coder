@@ -3,7 +3,7 @@
 ## Naming
 - Names reveal intent: `elapsedDays` not `d`, `isEligibleForRefund` not `check`.
 - Functions are verbs (`calculateTotal`), types and values are nouns (`Invoice`), booleans read as questions (`hasAccess`, `isEmpty`).
-- One word per concept across the codebase (don't mix `fetch`, `get`, `retrieve` for the same thing).
+- One word per concept across the codebase (don't mix `load`, `get`, `retrieve` for the same thing).
 - Avoid encodings, abbreviations and noise words (`data`, `info`, `obj`, `tmp`, `Manager`) unless they are domain terms.
 - Name length grows with scope: short names for tiny scopes, descriptive names for wide ones.
 
@@ -33,7 +33,7 @@ function pay(user: User, amount: Money) {
 
 ## Values and types
 - Replace magic numbers and strings with named constants or enums.
-- Use domain types / value objects (`Money`, `EmailAddress`) instead of primitive obsession where rules attach to the value.
+- Use domain types / value objects (`Money`, `Percentage`) instead of primitive obsession where rules attach to the value.
 - Prefer immutability; limit the scope and lifetime of mutable state.
 
 ## Error handling
@@ -43,7 +43,7 @@ function pay(user: User, amount: Money) {
 - Error messages state what failed and with which input.
 
 ## Comments and structure
-- Code explains *what* and *how*; comments explain *why* (decisions, constraints, links to specs).
+- Code explains *what* and *how*; comments explain *why* (decisions, constraints, references to specs).
 - Delete commented-out code and stale comments.
 - Keep related code close, order functions top-down (caller above callee), and keep files focused on one concept.
 - Format consistently with the project's formatter and conventions.

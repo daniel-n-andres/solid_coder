@@ -4,14 +4,13 @@ A Claude Code plugin that holds Claude to established software-design principles
 
 ## What it does
 
-**[solid-coder](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder)** changes how Claude writes code. Whenever Claude writes, designs or refactors code, it loads the [`solid-coding` skill](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder/skills/solid-coding/SKILL.md): it plans where each responsibility belongs, applies the principles below while writing, picks a design pattern only when a concrete code smell calls for it (KISS and YAGNI come first), and re-checks its change against the checklist before reporting the work as done. The plugin also adds [`/solid-coder:review`](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder/skills/review/SKILL.md), which reviews existing code (by default your uncommitted changes) with the read-only [`solid-reviewer` agent](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder/agents/solid-reviewer.md), applies the fixes directly, runs your tests, and reports what changed.
+**[solid-coder](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder)** changes how Claude writes code. Whenever Claude writes, designs or refactors code, it loads the [`solid-coding` skill](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder/skills/solid-coding/SKILL.md): it plans where each responsibility belongs, applies the principles below while writing, picks a design pattern only when a concrete code smell calls for it (KISS and YAGNI come first), and re-checks its change against the checklist before reporting the work as done. The plugin also adds [`/solid-coder:review`](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder/skills/review/SKILL.md), which reviews existing code (by default your uncommitted changes) with the read-only the read-only `solid-reviewer` reviewer, applies the fixes directly, runs your tests, and reports what changed.
 
-**[solid-coder-guard](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder-guard)** (optional) checks the result. After every `Write`/`Edit`/`MultiEdit`, a [hook](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder-guard/hooks/hooks.json) sends the new code to a separate model call. If it finds a clear, significant violation, Claude receives a one-line finding (for example `solid-coder: order.ts: Open/Closed - shippingCost(); extract a ShippingMethod strategy map`) and fixes it right away. Non-code files, comment-only edits and refactorings are skipped. It costs one extra model call per edit.
+**solid-coder-guard** (optional companion, separate plugin) checks every code edit with a separate model call and reports clear violations back to Claude, which fixes them right away. Non-code files, comment-only edits and refactorings are skipped. It costs one extra model call per edit.
 
 | Plugin | Contains |
 |---|---|
 | [solid-coder](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder) | `solid-coding` skill (automatic), `/solid-coder:review` command, `solid-reviewer` agent |
-| [solid-coder-guard](https://github.com/daniel-n-andres/solid_coder/blob/main/plugins/solid-coder-guard) | `PostToolUse` edit hook |
 
 ## Principles included
 
@@ -57,25 +56,9 @@ claude plugin marketplace add daniel-n-andres/solid_coder
 claude plugin install solid-coder@daniel-andres-plugins
 ```
 
-`solid-coder-guard` is available only from this repository's marketplace. Anthropic's plugin directory accepts hooks that can steer Claude only from Verified organizations, so the directory version of `solid-coder` ships without the edit hook. I'm working on getting verified so the edit hook can be listed in the directory as well.
-
-Optional per-edit check (edit hook), after adding the marketplace:
-
-```
-/plugin install solid-coder-guard@daniel-andres-plugins
-```
-
-```bash
-claude plugin install solid-coder-guard@daniel-andres-plugins
-```
+The optional companion `solid-coder-guard` is available only from this repository's marketplace: Anthropic's plugin directory accepts that kind of component only from Verified organizations. I'm working on getting verified so it can be listed in the directory as well.
 
 Start a new Claude Code session after installing.
-
-For local development, from a clone of this repository:
-
-```bash
-claude --plugin-dir ./plugins/solid-coder
-```
 
 ## Usage
 
@@ -86,7 +69,7 @@ claude --plugin-dir ./plugins/solid-coder
 
 ## Data handling
 
-The plugin reads no personal data, stores nothing, runs no scripts and contacts no external service. It consists only of instructions (skills and an agent) that Claude Code reads.
+The plugin reads no personal data, stores nothing, runs no scripts and contacts no external service. It consists only of instructions that Claude Code reads.
 
 ## Support
 

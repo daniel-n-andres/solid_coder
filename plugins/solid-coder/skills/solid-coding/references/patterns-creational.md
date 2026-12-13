@@ -27,7 +27,7 @@ class AwsFactory implements StorageFactory { blobs() { return new S3(); } queue(
 - **Use when**: many optional parameters, telescoping constructors, or validation that spans several fields.
 - **Avoid when**: the language has named/default arguments or record literals that already express it clearly.
 ```ts
-const req = new HttpRequestBuilder("GET", url).header("Accept", "json").timeout(5_000).build();
+const req = new RequestBuilder("GET", path).header("Accept", "json").timeout(5_000).build();
 ```
 
 ## Prototype
@@ -49,7 +49,7 @@ const draft = templateInvoice.clone(); draft.customer = c;
 ## Object Pool
 - **Intent**: reuse a set of pre-created, expensive objects instead of creating and destroying them.
 - **Use when**: creation is costly and usage is short and frequent (DB connections, threads, large buffers).
-- **Avoid when**: objects are cheap; the runtime or library already pools (most DB drivers, HTTP clients). Ensure objects are reset before reuse.
+- **Avoid when**: objects are cheap; the runtime or library already pools (most DB drivers and API clients). Ensure objects are reset before reuse.
 ```ts
 const conn = await pool.acquire(); try { await conn.query(q); } finally { pool.release(conn); }
 ```

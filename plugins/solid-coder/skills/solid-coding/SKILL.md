@@ -50,7 +50,7 @@ Apply these principles to every piece of code written or changed. They are langu
 | Sequence of handlers, each may handle or pass on | **Chain of Responsibility** |
 | Algorithms identical except for a few steps | **Template Method** (or Strategy for composition) |
 | New operations keep being added over a stable class hierarchy | **Visitor** |
-| Data access (SQL/HTTP/ORM) mixed into business logic | **Repository**, **Service Layer** |
+| Data access (SQL/ORM/API clients) mixed into business logic | **Repository**, **Service Layer** |
 | UI code holding business rules | **MVC** / **MVVM** |
 | Read and write paths with very different shapes or load | **CQRS** (only at real scale) |
 | Expensive object created repeatedly / created but often unused | **Object Pool**, **Lazy Initialization**, **Flyweight**, **Prototype** |

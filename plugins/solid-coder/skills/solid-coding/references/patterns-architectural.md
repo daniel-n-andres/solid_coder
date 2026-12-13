@@ -13,7 +13,7 @@ class ReportJob { constructor(private repo: SalesRepo, private clock: Clock) {} 
 
 ## Repository
 - **Intent**: present persistence as a collection-like interface of domain objects, hiding the data source.
-- **Use when**: business logic needs to load/save aggregates and should not know SQL/ORM/HTTP details.
+- **Use when**: business logic needs to load/save aggregates and should not know SQL, ORM or API client details.
 - **Avoid when**: the app is a thin CRUD layer over the ORM and the repository would only forward calls (KISS).
 ```ts
 interface OrderRepository { byId(id: OrderId): Promise<Order | undefined>; save(o: Order): Promise<void> }
@@ -21,7 +21,7 @@ interface OrderRepository { byId(id: OrderId): Promise<Order | undefined>; save(
 
 ## Service Layer
 - **Intent**: define the application's use cases as a layer of operations that coordinates domain objects, transactions and infrastructure.
-- **Use when**: several entry points (HTTP, CLI, jobs) need the same use cases; controllers are accumulating business logic.
+- **Use when**: several entry points (API controllers, CLI, jobs) need the same use cases; controllers are accumulating business logic.
 - **Avoid when**: it becomes an anemic pass-through or a dumping ground; keep business rules in the domain objects.
 ```ts
 class PlaceOrder { constructor(private orders: OrderRepository, private payments: PaymentGateway) {} async run(cmd: PlaceOrderCmd) { /* ... */ } }
@@ -45,7 +45,7 @@ class ProfileViewModel { name = ""; isSaving = false; constructor(private users:
 - **Use when**: decoupled modules or services, many reactions to one fact, asynchronous workflows.
 - **Avoid when**: a simple synchronous call is clearer; consider debugging, ordering, idempotency and delivery guarantees before adopting it.
 ```ts
-bus.publish(new OrderPlaced(order.id)); // inventory, mailing, analytics subscribe independently
+bus.publish(new OrderPlaced(order.orderId)); // inventory, mailing, analytics subscribe independently
 ```
 
 ## CQRS (Command Query Responsibility Segregation)
