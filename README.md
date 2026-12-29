@@ -43,6 +43,10 @@ Each pattern has its intent, when to use it, when to avoid it, and a code sketch
 
 ## Install
 
+### From Anthropic's plugin directory
+
+**solid-coder** is listed in Anthropic's plugin directory: [Solid Coder in the Claude plugin directory](https://claude.ai/customize/plugins/id/7c0770b2-f757-4f43-a239-cd2880ee7ebf%40anthropic-plugin-directory?via=directory) (requires a Claude sign-in). **solid-coder-guard** is available only from the marketplace below.
+
 ### 1. Add the marketplace (once)
 
 In a Claude Code session:
